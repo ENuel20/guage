@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-19T17:51Z (merged main into task branch)
+Last updated: 2026-12-19T17:57Z (merged main into task branch)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 136 | 140 | 97% |
+| 7 (backlog) | Backlog | 140 | 144 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -368,6 +368,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.139** test(cli): pin `main` boundary behaviour at `cmd/stellar-gauge/main.go:20`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` runs `main` with no arguments as the boundary input asserting exit 2 and usage text, plus a representative `version` input asserting exit 0 and version output, with no panic and failing on behaviour change. (done 2026-12-19; issue #311)
 - [x] **7.140** test(cli): pin `runCLI` boundary behaviour at `cmd/stellar-gauge/main.go:37`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` calls `runCLI` with no arguments asserting `model.ExitUsage` and usage on stderr with empty stdout, plus representative `version`, `help` and unknown-command inputs, failing on behaviour change. (done 2026-12-19; issue #312)
 - [x] **7.141** test(cli): pin `usage` boundary behaviour at `cmd/stellar-gauge/main.go:69`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` calls `usage` with a failing writer proving it completes without panic, plus a buffer asserting the exact usage text, failing on behaviour change. (done 2026-12-19; issue #313)
+- [x] **7.142** test(model): pin `Thresholds.Equal` boundary behaviour at `internal/model/account.go:23` (issue #326). S. Deps: none. Done when: `internal/model/account_test.go` asserts a differing boundary tier returns false and identical thresholds return true.
+- [x] **7.143** test(model): pin `validThreshold` boundary behaviour at `internal/model/account.go:27` (issue #327). S. Deps: none. Done when: `internal/model/account_test.go` tables -1, 0, 128, 255 and 256.
+- [x] **7.144** test(model): pin `Flags.Valid` boundary behaviour at `internal/model/account.go:42` (issue #328). S. Deps: none. Done when: `internal/model/account_test.go` calls `Valid` on the zero value and the all-set value, pinning the documented total contract.
+- [x] **7.145** test(model): pin `Flags.Equal` boundary behaviour at `internal/model/account.go:47` (issue #329). S. Deps: none. Done when: `internal/model/account_test.go` asserts a single-flag difference returns false and identical all-set flags return true.
 
 ## 6. Dependency map (critical path)
 
@@ -422,6 +426,7 @@ Newest first. One row per merged change.
 | 2026-12-19 | Task 7.132 (closing #219): `scripts/generate_issues.sh --update` compares each existing issue with what the current row would produce and PATCHes only those whose title, generated labels or row-derived sections changed, so a hand edit elsewhere survives; `scripts/test_generate_update.sh` counts the PATCH calls through a `gh` stub. | 7.132 |
 | 2026-12-19 | Task 7.131 (closing #218): `scripts/roadmap_progress.sh` answers an unknown option with a usage line and exit 2 instead of reading it as a file name, and `scripts/test_script_args.sh` pins the exit code and first line of each invocation of both roadmap scripts. | 7.131 |
 | 2026-12-19 | Task 7.130 (closing #217): `scripts/sync_readme.py` formats every badge through a new `render_badge`, and `scripts/test_badge_json.py` pins its bytes, key set and `schemaVersion`. Badge values are unchanged. | 7.130 |
+| 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
 | 2026-12-19 | Tasks 7.138 to 7.141 (close #310, #311, #312, #313): added `cmd/stellar-gauge/format_test.go` pinning `formatRejection` and `cmd/stellar-gauge/main_test.go` pinning `main`, `runCLI` and `usage` at their boundaries and representative inputs. No production code changed; the generator gained the four matching backlog rows. | 7.138, 7.139, 7.140, 7.141 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |

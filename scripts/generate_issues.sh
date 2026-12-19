@@ -227,6 +227,10 @@ backlog() {
     '7.139	type: test	area: cli	test(cli): pin main boundary behaviour at cmd/stellar-gauge/main.go:20' \
     '7.140	type: test	area: cli	test(cli): pin runCLI boundary behaviour at cmd/stellar-gauge/main.go:37' \
     '7.141	type: test	area: cli	test(cli): pin usage boundary behaviour at cmd/stellar-gauge/main.go:69' \
+    '7.142	type: test	area: model	test(account): pin Equal boundary behaviour at internal/model/account.go:23' \
+    '7.143	type: test	area: model	test(account): pin validThreshold boundary behaviour at internal/model/account.go:27' \
+    '7.144	type: test	area: model	test(account): pin Valid boundary behaviour at internal/model/account.go:42' \
+    '7.145	type: test	area: model	test(account): pin Equal boundary behaviour at internal/model/account.go:47' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
