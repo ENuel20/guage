@@ -223,6 +223,10 @@ backlog() {
     '7.135	type: test	area: model	test(model): pin MultiSigCoordinatorEntry boundary behaviour' \
     '7.136	type: test	area: model	test(model): pin MultiSigCoordinator boundary behaviour' \
     '7.137	type: test	area: model	test(model): pin isCoordinatorAliasKey boundary behaviour' \
+    '7.138	type: test	area: cli	test(cli): pin formatRejection boundary behaviour at cmd/stellar-gauge/format.go:7' \
+    '7.139	type: test	area: cli	test(cli): pin main boundary behaviour at cmd/stellar-gauge/main.go:20' \
+    '7.140	type: test	area: cli	test(cli): pin runCLI boundary behaviour at cmd/stellar-gauge/main.go:37' \
+    '7.141	type: test	area: cli	test(cli): pin usage boundary behaviour at cmd/stellar-gauge/main.go:69' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \

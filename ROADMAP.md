@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-19T17:41Z (merged main into task branch)
+Last updated: 2026-12-19T17:51Z (merged main into task branch)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 132 | 136 | 97% |
+| 7 (backlog) | Backlog | 136 | 140 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -364,6 +364,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.135** test(model): pin `MultiSigCoordinatorEntry` boundaries (issue #331). S. Deps: none. Done when: `internal/model/account_test.go` returns ('', '', false) for an empty snapshot, an empty map, a bare suffix and mixed separators, keeps a canonical entry with an empty value present, prefers the canonical key over an earlier alias and picks the lexicographically first alias across separators.
 - [x] **7.136** test(model): pin `MultiSigCoordinator` boundaries (issue #332). S. Deps: none. Done when: `internal/model/account_test.go` returns ('', false) for an empty snapshot and for unrelated keys, ('', true) for a canonical entry with an empty value, the raw value for a canonical or alias entry, and always agrees with `MultiSigCoordinatorEntry`.
 - [x] **7.137** test(model): pin `isCoordinatorAliasKey` boundaries (issue #333). S. Deps: none. Done when: `internal/model/account_test.go` rejects the empty key, each bare suffix, a missing separator, mixed separators, an unlisted separator, wrong case, a trailing space and a trailing segment, and accepts a one-character prefix with each of the four separators, a doubled separator and the canonical key.
+- [x] **7.138** test(cli): pin `formatRejection` boundary behaviour at `cmd/stellar-gauge/format.go:7`. S. Deps: 5.3. Done when: `cmd/stellar-gauge/format_test.go` calls `formatRejection` and asserts the fixed shared rejection message is exact and non-empty on repeated calls, failing on behaviour change. (done 2026-12-19; issue #310)
+- [x] **7.139** test(cli): pin `main` boundary behaviour at `cmd/stellar-gauge/main.go:20`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` runs `main` with no arguments as the boundary input asserting exit 2 and usage text, plus a representative `version` input asserting exit 0 and version output, with no panic and failing on behaviour change. (done 2026-12-19; issue #311)
+- [x] **7.140** test(cli): pin `runCLI` boundary behaviour at `cmd/stellar-gauge/main.go:37`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` calls `runCLI` with no arguments asserting `model.ExitUsage` and usage on stderr with empty stdout, plus representative `version`, `help` and unknown-command inputs, failing on behaviour change. (done 2026-12-19; issue #312)
+- [x] **7.141** test(cli): pin `usage` boundary behaviour at `cmd/stellar-gauge/main.go:69`. S. Deps: 2.9. Done when: `cmd/stellar-gauge/main_test.go` calls `usage` with a failing writer proving it completes without panic, plus a buffer asserting the exact usage text, failing on behaviour change. (done 2026-12-19; issue #313)
 
 ## 6. Dependency map (critical path)
 
@@ -418,6 +422,7 @@ Newest first. One row per merged change.
 | 2026-12-19 | Task 7.132 (closing #219): `scripts/generate_issues.sh --update` compares each existing issue with what the current row would produce and PATCHes only those whose title, generated labels or row-derived sections changed, so a hand edit elsewhere survives; `scripts/test_generate_update.sh` counts the PATCH calls through a `gh` stub. | 7.132 |
 | 2026-12-19 | Task 7.131 (closing #218): `scripts/roadmap_progress.sh` answers an unknown option with a usage line and exit 2 instead of reading it as a file name, and `scripts/test_script_args.sh` pins the exit code and first line of each invocation of both roadmap scripts. | 7.131 |
 | 2026-12-19 | Task 7.130 (closing #217): `scripts/sync_readme.py` formats every badge through a new `render_badge`, and `scripts/test_badge_json.py` pins its bytes, key set and `schemaVersion`. Badge values are unchanged. | 7.130 |
+| 2026-12-19 | Tasks 7.138 to 7.141 (close #310, #311, #312, #313): added `cmd/stellar-gauge/format_test.go` pinning `formatRejection` and `cmd/stellar-gauge/main_test.go` pinning `main`, `runCLI` and `usage` at their boundaries and representative inputs. No production code changed; the generator gained the four matching backlog rows. | 7.138, 7.139, 7.140, 7.141 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |
 | 2026-12-18 | Tasks 7.119 to 7.122 (close #373, #374, #377, #379): add focused boundary tests for `validRuleID` and `Acceptable` in `internal/policy/validate_test.go`, `DiffJSON` in `internal/report/diff_test.go`, and `Exit` in `internal/report/exit_test.go`, with matching `backlog()` rows in `scripts/generate_issues.sh`, `project_structure.md` updated for `validate_test.go`, and `go.mod` patch-bumped to Go 1.27.5 (D-10) for stdlib advisories GO-2026-7052, GO-2026-7051, GO-2026-7049 and GO-2026-7038. No production code changed. | 7.119, 7.120, 7.121, 7.122, D-10 |
