@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-19T17:57Z (merged main into task branch)
+Last updated: 2026-12-19T18:00Z (merged main into task branch)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 140 | 144 | 97% |
+| 7 (backlog) | Backlog | 144 | 148 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -372,6 +372,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.143** test(model): pin `validThreshold` boundary behaviour at `internal/model/account.go:27` (issue #327). S. Deps: none. Done when: `internal/model/account_test.go` tables -1, 0, 128, 255 and 256.
 - [x] **7.144** test(model): pin `Flags.Valid` boundary behaviour at `internal/model/account.go:42` (issue #328). S. Deps: none. Done when: `internal/model/account_test.go` calls `Valid` on the zero value and the all-set value, pinning the documented total contract.
 - [x] **7.145** test(model): pin `Flags.Equal` boundary behaviour at `internal/model/account.go:47` (issue #329). S. Deps: none. Done when: `internal/model/account_test.go` asserts a single-flag difference returns false and identical all-set flags return true.
+- [x] **7.146** test(main): pin `parseFailOn` boundary behaviour at `cmd/stellar-gauge/main.go:99`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts unknown values return `(model.SevInfo, false)` and known values return their severity. (done 2026-12-19; issue #314)
+- [x] **7.147** test(main): pin `parseConcurrency` boundary behaviour at `cmd/stellar-gauge/main.go:113`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts invalid and out-of-range values return `(0, false)` and valid values return the count. (done 2026-12-19; issue #315)
+- [x] **7.148** test(main): pin `validFormat` boundary behaviour at `cmd/stellar-gauge/main.go:121`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts invalid formats return false and `text`, `json`, `markdown` return true. (done 2026-12-19; issue #316)
+- [x] **7.149** test(main): pin `reportError` boundary behaviour at `cmd/stellar-gauge/main.go:127`. S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts wrapped `run.ErrUsage` returns `model.ExitUsage`, other errors return `model.ExitSource`, and the message is written to stderr. (done 2026-12-19; issue #317)
 
 ## 6. Dependency map (critical path)
 
@@ -426,8 +430,9 @@ Newest first. One row per merged change.
 | 2026-12-19 | Task 7.132 (closing #219): `scripts/generate_issues.sh --update` compares each existing issue with what the current row would produce and PATCHes only those whose title, generated labels or row-derived sections changed, so a hand edit elsewhere survives; `scripts/test_generate_update.sh` counts the PATCH calls through a `gh` stub. | 7.132 |
 | 2026-12-19 | Task 7.131 (closing #218): `scripts/roadmap_progress.sh` answers an unknown option with a usage line and exit 2 instead of reading it as a file name, and `scripts/test_script_args.sh` pins the exit code and first line of each invocation of both roadmap scripts. | 7.131 |
 | 2026-12-19 | Task 7.130 (closing #217): `scripts/sync_readme.py` formats every badge through a new `render_badge`, and `scripts/test_badge_json.py` pins its bytes, key set and `schemaVersion`. Badge values are unchanged. | 7.130 |
-| 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
 | 2026-12-19 | Tasks 7.138 to 7.141 (close #310, #311, #312, #313): added `cmd/stellar-gauge/format_test.go` pinning `formatRejection` and `cmd/stellar-gauge/main_test.go` pinning `main`, `runCLI` and `usage` at their boundaries and representative inputs. No production code changed; the generator gained the four matching backlog rows. | 7.138, 7.139, 7.140, 7.141 |
+| 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
+| 2026-12-19 | Tasks 7.146 to 7.149 (closing #314, #315, #316, #317): `cmd/stellar-gauge/main_test.go` calls `parseFailOn`, `parseConcurrency`, `validFormat` and `reportError` directly at their boundaries, so a regression fails a focused test. No production code changed; the generator gained the four matching backlog rows. | 7.146, 7.147, 7.148, 7.149 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |
 | 2026-12-18 | Tasks 7.119 to 7.122 (close #373, #374, #377, #379): add focused boundary tests for `validRuleID` and `Acceptable` in `internal/policy/validate_test.go`, `DiffJSON` in `internal/report/diff_test.go`, and `Exit` in `internal/report/exit_test.go`, with matching `backlog()` rows in `scripts/generate_issues.sh`, `project_structure.md` updated for `validate_test.go`, and `go.mod` patch-bumped to Go 1.27.5 (D-10) for stdlib advisories GO-2026-7052, GO-2026-7051, GO-2026-7049 and GO-2026-7038. No production code changed. | 7.119, 7.120, 7.121, 7.122, D-10 |
