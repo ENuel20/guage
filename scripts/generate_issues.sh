@@ -235,6 +235,10 @@ backlog() {
     '7.147	type: test	area: model	test(main): pin parseConcurrency boundary behaviour' \
     '7.148	type: test	area: model	test(main): pin validFormat boundary behaviour' \
     '7.149	type: test	area: model	test(main): pin reportError boundary behaviour' \
+    '7.150	type: test	area: model	test(audit): pin auditCommand boundary behaviour at cmd/stellar-gauge/audit.go:15' \
+    '7.151	type: test	area: model	test(check): pin checkCommand boundary behaviour at cmd/stellar-gauge/check.go:15' \
+    '7.152	type: test	area: model	test(check): pin validateAccountArgs boundary behaviour at cmd/stellar-gauge/check.go:82' \
+    '7.153	type: test	area: model	test(diff): pin diffCommand boundary behaviour at cmd/stellar-gauge/diff.go:18' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
