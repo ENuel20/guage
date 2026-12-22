@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T15:47Z (task 7.158, issue #350; merged main)
+Last updated: 2026-12-22T16:07Z (merge main for PR #427)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 153 | 157 | 97% |
+| 7 (backlog) | Backlog | 154 | 158 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -385,6 +385,7 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.156** test(main): pin `stringList.Len` boundary behaviour at `cmd/stellar-gauge/main.go:145` (issue #320). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list has length 0 and a two-value list has length 2, failing on behaviour change. (done 2026-12-21; issue #320)
 - [x] **7.157** test(main): pin `newFlagSet` boundary behaviour at `cmd/stellar-gauge/main.go:147` (issue #321). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty inputs still return a non-nil flag set and representative inputs print the usage line and registered flag, failing on behaviour change. (done 2026-12-21; issue #321)
 - [x] **7.158** test(decode): pin `unknownKeys` boundary behaviour at `internal/policy/decode.go:54`. S. Deps: none. Done when: `internal/policy/decode_test.go` asserts no undecoded keys return an empty string and several return their dotted paths sorted and comma-joined. (done 2026-12-20; issue #350)
+- [x] **7.159** test(role): pin `IsValid` boundary behaviour at `internal/model/role.go:17` (issue #340). S. Deps: none. Done when: `internal/model/role_test.go` asserts empty and unknown roles return false and the five declared roles return true. (done 2026-12-20; issue #340)
 
 ## 6. Dependency map (critical path)
 
