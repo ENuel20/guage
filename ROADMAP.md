@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T10:00Z (test(main): pin four CLI boundary contracts; renumber to 7.154-7.157)
+Last updated: 2026-12-22T15:47Z (task 7.158, issue #350; merged main)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 152 | 156 | 97% |
+| 7 (backlog) | Backlog | 153 | 157 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -384,6 +384,7 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.155** test(main): pin `stringList.Set` boundary behaviour at `cmd/stellar-gauge/main.go:140` (issue #319). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty and representative values are appended and return no error, failing on behaviour change. (done 2026-12-21; issue #319)
 - [x] **7.156** test(main): pin `stringList.Len` boundary behaviour at `cmd/stellar-gauge/main.go:145` (issue #320). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list has length 0 and a two-value list has length 2, failing on behaviour change. (done 2026-12-21; issue #320)
 - [x] **7.157** test(main): pin `newFlagSet` boundary behaviour at `cmd/stellar-gauge/main.go:147` (issue #321). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty inputs still return a non-nil flag set and representative inputs print the usage line and registered flag, failing on behaviour change. (done 2026-12-21; issue #321)
+- [x] **7.158** test(decode): pin `unknownKeys` boundary behaviour at `internal/policy/decode.go:54`. S. Deps: none. Done when: `internal/policy/decode_test.go` asserts no undecoded keys return an empty string and several return their dotted paths sorted and comma-joined. (done 2026-12-20; issue #350)
 
 ## 6. Dependency map (critical path)
 
@@ -447,6 +448,7 @@ Newest first. One row per merged change.
 | 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
 | 2026-12-22 | Tasks 7.150 to 7.153 (closing #342, #343, #344, #345): `internal/model/model_test.go` and `internal/model/severity_bounds_test.go` call `String`, `MarshalJSON`, `rank` (through `internal/model/export_test.go`) and `UnmarshalJSON` at their boundaries, as subtests of existing tests so the generated test count is unchanged, pinning what the code does: an undefined severity reads `unknown`, ranks -1 and is refused by both JSON directions. No production code changed; the generator gained the four matching backlog rows. | 7.150, 7.151, 7.152, 7.153 |
 | 2026-12-19 | Tasks 7.146 to 7.149 (closing #314, #315, #316, #317): `cmd/stellar-gauge/main_test.go` calls `parseFailOn`, `parseConcurrency`, `validFormat` and `reportError` directly at their boundaries, so a regression fails a focused test. No production code changed; the generator gained the four matching backlog rows. | 7.146, 7.147, 7.148, 7.149 |
+| 2026-12-20 | Task 7.158 (closing #350): `internal/policy/decode_test.go` calls `unknownKeys` directly with no keys and with two, so a change to the empty result, ordering or joining fails a focused test. No production code changed; the generator gained the matching backlog row. | 7.158 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |
 | 2026-12-18 | Tasks 7.119 to 7.122 (close #373, #374, #377, #379): add focused boundary tests for `validRuleID` and `Acceptable` in `internal/policy/validate_test.go`, `DiffJSON` in `internal/report/diff_test.go`, and `Exit` in `internal/report/exit_test.go`, with matching `backlog()` rows in `scripts/generate_issues.sh`, `project_structure.md` updated for `validate_test.go`, and `go.mod` patch-bumped to Go 1.27.5 (D-10) for stdlib advisories GO-2026-7052, GO-2026-7051, GO-2026-7049 and GO-2026-7038. No production code changed. | 7.119, 7.120, 7.121, 7.122, D-10 |
