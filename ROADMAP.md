@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T09:00Z (severity boundary tests)
+Last updated: 2026-12-22T10:00Z (test(main): pin four CLI boundary contracts; renumber to 7.154-7.157)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 148 | 152 | 97% |
+| 7 (backlog) | Backlog | 152 | 156 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -380,6 +380,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.151** test(severity): pin `MarshalJSON` boundary behaviour at `internal/model/severity.go:38`. S. Deps: none. Done when: `internal/model/model_test.go` asserts values outside the defined range return an error and no bytes, and valid values write their quoted name. (done 2026-12-22; issue #343)
 - [x] **7.152** test(severity): pin `rank` boundary behaviour at `internal/model/severity.go:45`. S. Deps: none. Done when: `internal/model/severity_bounds_test.go` asserts the zero value ranks 0, values outside the defined range rank -1, and the three severities rank 0, 1 and 2. (done 2026-12-22; issue #344)
 - [x] **7.153** test(severity): pin `UnmarshalJSON` boundary behaviour at `internal/model/severity.go:53`. S. Deps: none. Done when: `internal/model/severity_bounds_test.go` asserts empty, null, numeric, differently cased and unknown inputs are rejected without changing the value, and the three names parse. (done 2026-12-22; issue #345)
+- [x] **7.154** test(main): pin `stringList.String` boundary behaviour at `cmd/stellar-gauge/main.go:138` (issue #318). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list returns an empty string and a two-value list joins with a comma, failing on behaviour change. (done 2026-12-21; issue #318)
+- [x] **7.155** test(main): pin `stringList.Set` boundary behaviour at `cmd/stellar-gauge/main.go:140` (issue #319). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty and representative values are appended and return no error, failing on behaviour change. (done 2026-12-21; issue #319)
+- [x] **7.156** test(main): pin `stringList.Len` boundary behaviour at `cmd/stellar-gauge/main.go:145` (issue #320). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts an empty list has length 0 and a two-value list has length 2, failing on behaviour change. (done 2026-12-21; issue #320)
+- [x] **7.157** test(main): pin `newFlagSet` boundary behaviour at `cmd/stellar-gauge/main.go:147` (issue #321). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty inputs still return a non-nil flag set and representative inputs print the usage line and registered flag, failing on behaviour change. (done 2026-12-21; issue #321)
 
 ## 6. Dependency map (critical path)
 
@@ -431,6 +435,11 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-21 | CI follow-up for tasks 7.154 to 7.157: kept the four focused CLI boundary cases as subtests under the existing `TestRunCLIRepresentative`, so the test-count badge remains unchanged in a pull request and is refreshed by the maintainer after merge. | 7.154, 7.155, 7.156, 7.157 |
+| 2026-12-21 | Task 7.157 (closing #321): added a focused test for `newFlagSet` with empty inputs and representative usage output including a registered flag. No production code changed; the generator gained the matching backlog row. | 7.157 |
+| 2026-12-21 | Task 7.156 (closing #320): added a focused test for `stringList.Len` with an empty and a two-value list. No production code changed; the generator gained the matching backlog row. | 7.156 |
+| 2026-12-21 | Task 7.155 (closing #319): added a focused test for `stringList.Set` with an empty value and a representative value, checking both the nil error and appended item. No production code changed; the generator gained the matching backlog row. | 7.155 |
+| 2026-12-21 | Task 7.154 (closing #318): added a focused test for `stringList.String` with an empty list and a representative two-value list. No production code changed; the generator gained the matching backlog row. | 7.154 |
 | 2026-12-19 | Task 7.132 (closing #219): `scripts/generate_issues.sh --update` compares each existing issue with what the current row would produce and PATCHes only those whose title, generated labels or row-derived sections changed, so a hand edit elsewhere survives; `scripts/test_generate_update.sh` counts the PATCH calls through a `gh` stub. | 7.132 |
 | 2026-12-19 | Task 7.131 (closing #218): `scripts/roadmap_progress.sh` answers an unknown option with a usage line and exit 2 instead of reading it as a file name, and `scripts/test_script_args.sh` pins the exit code and first line of each invocation of both roadmap scripts. | 7.131 |
 | 2026-12-19 | Task 7.130 (closing #217): `scripts/sync_readme.py` formats every badge through a new `render_badge`, and `scripts/test_badge_json.py` pins its bytes, key set and `schemaVersion`. Badge values are unchanged. | 7.130 |
